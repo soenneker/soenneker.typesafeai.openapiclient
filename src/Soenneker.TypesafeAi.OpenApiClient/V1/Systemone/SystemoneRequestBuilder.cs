@@ -22,7 +22,7 @@ namespace Soenneker.TypesafeAi.OpenApiClient.V1.Systemone
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SystemoneRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/systemone", pathParameters)
+        public SystemoneRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/systemone{?model*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.TypesafeAi.OpenApiClient.V1.Systemone
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public SystemoneRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/systemone", rawUrl)
+        public SystemoneRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/systemone{?model*}", rawUrl)
         {
         }
         /// <summary>
@@ -44,11 +44,11 @@ namespace Soenneker.TypesafeAi.OpenApiClient.V1.Systemone
         /// <exception cref="global::Soenneker.TypesafeAi.OpenApiClient.Models.HttpValidationError">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneResponse?> PostAsync(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneResponse?> PostAsync(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<global::Soenneker.TypesafeAi.OpenApiClient.V1.Systemone.SystemoneRequestBuilder.SystemoneRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneResponse> PostAsync(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneResponse> PostAsync(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<global::Soenneker.TypesafeAi.OpenApiClient.V1.Systemone.SystemoneRequestBuilder.SystemoneRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -68,11 +68,11 @@ namespace Soenneker.TypesafeAi.OpenApiClient.V1.Systemone
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<global::Soenneker.TypesafeAi.OpenApiClient.V1.Systemone.SystemoneRequestBuilder.SystemoneRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.TypesafeAi.OpenApiClient.Models.SystemOneRequest body, Action<RequestConfiguration<global::Soenneker.TypesafeAi.OpenApiClient.V1.Systemone.SystemoneRequestBuilder.SystemoneRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -90,6 +90,23 @@ namespace Soenneker.TypesafeAi.OpenApiClient.V1.Systemone
         public global::Soenneker.TypesafeAi.OpenApiClient.V1.Systemone.SystemoneRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.TypesafeAi.OpenApiClient.V1.Systemone.SystemoneRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Answer one or more questions about the content supplied in `state`.You can mix question types in one request. Answers use the same names as thequestions, so you can match each result to its question. The response also includesthe model used and token usage.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class SystemoneRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Name or alias of the model to use. Supply it here or in the request body. If supplied in both places, the values must match exactly.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("model")]
+            public string? Model { get; set; }
+#nullable restore
+#else
+            [QueryParameter("model")]
+            public string Model { get; set; }
+#endif
         }
     }
 }
